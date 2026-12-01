@@ -18,6 +18,8 @@ export default defineConfig({
     },
   },
   build: {
+    assetsInlineLimit: (filePath) =>
+      /\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined,
     rollupOptions: {
       output: {
         manualChunks: {
