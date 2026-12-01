@@ -38,11 +38,10 @@ function Hero() {
     >
       <div className="absolute inset-0">
         <img
-          src="/media/hero/showroom_2400.webp"
-          srcSet="/media/hero/showroom_800.webp 800w, /media/hero/showroom_1600.webp 1600w, /media/hero/showroom_2400.webp 2400w"
-          sizes="100vw"
+          src="/hero-showroom.svg"
           alt=""
           aria-hidden
+          loading="eager"
           fetchPriority="high"
           decoding="async"
           /* Bias slightly right so the chair and dresser stay in frame on the
