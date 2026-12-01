@@ -129,8 +129,11 @@ def login(
 @limiter.limit("30/minute")
 def refresh_tokens(
     request: Request, response: Response, db: DbSession
-) -> TokenPair:
-    refresh_token = request.cookies.get("wc_rt", "")
+) -> TokenPair | Response:
+    refresh_token = request.cookies.get("wc_rt")
+    if refresh_token is None:
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
     stored_token = db.scalar(
         select(RefreshToken).where(
             RefreshToken.token_hash == hash_token(refresh_token)

@@ -104,6 +104,10 @@ async function refreshAccessToken(): Promise<boolean> {
       method: 'POST',
       credentials: 'include',
     })
+    if (response.status === 204) {
+      auth.clear()
+      return false
+    }
     if (!response.ok) {
       auth.clear()
       return false

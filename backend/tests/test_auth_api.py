@@ -252,9 +252,10 @@ class TestTokenRotation:
         assert "refresh_token" not in r.json()
         assert client.cookies.get("wc_rt") != original
 
-    def test_refresh_without_cookie_is_rejected(self, client) -> None:
+    def test_refresh_without_cookie_returns_no_content(self, client) -> None:
         r = client.post("/api/v1/auth/refresh")
-        assert r.status_code == 401
+        assert r.status_code == 204
+        assert not r.content
 
     def test_reusing_a_rotated_token_kills_the_session(self, client) -> None:
         """The reuse detection that makes a stolen refresh token near useless."""
