@@ -17,18 +17,7 @@
       single load is the fastest way to make a premium site feel cheap.
       Tri-state: an explicit choice is stored, "system" stores nothing.
     -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('wc-theme');
-          if (saved === 'dark' || saved === 'light') {
-            document.documentElement.setAttribute('data-theme', saved);
-          }
-        } catch (e) {
-          /* private mode, blocked storage: fall through to system preference */
-        }
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
