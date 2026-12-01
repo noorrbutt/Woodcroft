@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" fill="none">
+  <defs>
+    <linearGradient id="shop-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#455344"/>
+      <stop offset="1" stop-color="#1f3029"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8dfa9"/>
+      <stop offset="1" stop-color="#c5a16f"/>
+    </linearGradient>
+    <linearGradient id="timber" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c58d55"/>
+      <stop offset=".45" stop-color="#94633b"/>
+      <stop offset="1" stop-color="#68442d"/>
+    </linearGradient>
+    <linearGradient id="apron" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a56c43"/>
+      <stop offset="1" stop-color="#75472f"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d5c7a8"/>
+      <stop offset="1" stop-color="#9f987d"/>
+    </linearGradient>
+    <pattern id="wood-grain" width="80" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 8c20-7 44 8 80 0M-12 21c26-8 52 6 96-2" stroke="#f0c58f" stroke-opacity=".22" stroke-width="2"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <path fill="url(#shop-wall)" d="M0 0h1000v800H0z"/>
+  <path fill="#d7bb8e" fill-opacity=".08" d="M0 0h1000v28H0z"/>
+
+  <g opacity=".95">
+    <path fill="#322f26" d="M72 76h328v355H72z"/>
+    <path fill="url(#light)" d="M88 92h296v323H88z"/>
+    <path fill="#ece0c1" fill-opacity=".55" d="M227 92h13v323h-13zM88 245h296v12H88z"/>
+    <path fill="#67735e" fill-opacity=".55" d="M90 339c49-65 91-50 128 15 37-99 86-109 149-31v92H90z"/>
+    <path fill="#7c795c" fill-opacity=".58" d="M90 371c45-46 78-36 104 18 42-61 78-65 115-12 23-38 49-46 75-24v62H90z"/>
+  </g>
+
+  <path fill="#594a37" d="M0 477h1000v323H0z"/>
+  <path fill="#66543c" fill-opacity=".65" d="M0 477h1000v16H0z"/>
+
+  <ellipse cx="604" cy="678" fill="#121b17" fill-opacity=".55" rx="340" ry="38" filter="url(#shadow)"/>
+
+  <g>
+    <path fill="#c3925d" d="M492 176c31-38 85-54 136-39 48 14 71 50 71 104l-32 119H437l-14-73c-9-47 20-87 69-111Z"/>
+    <path fill="url(#shirt)" d="M452 234c28-38 70-56 120-55 54 1 97 23 122 67l64 205H383z"/>
+    <path fill="#554735" d="M490 135c10-42 43-68 86-68 45 0 75 29 77 73-25-15-47-21-76-18-35 3-59 8-87 13Z"/>
+    <path fill="#a96f46" d="M523 147c4-26 24-43 51-43 29 0 48 19 48 48 0 41-24 75-55 75-30 0-51-34-44-80Z"/>
+    <path fill="#6c4830" d="M520 144c18-40 76-49 111-19-27-5-51 1-67 13-16 12-29 17-44 16z"/>
+    <path fill="#6c4830" d="M486 246c28-32 56-46 91-45 33 0 63 13 89 37l-9 85H491z"/>
+    <path fill="url(#apron)" d="M472 274c26-21 56-32 91-32 38 0 70 13 96 37l22 176H438z"/>
+    <path stroke="#d3a173" stroke-opacity=".6" stroke-width="5" d="M500 285 486 443m118-166 26 166"/>
+    <path fill="#c29461" d="M437 409c-16 18-21 42-6 55 15 12 35 1 49-16l109-102-35-32z"/>
+    <path fill="#bd8957" d="M682 411c21 13 33 34 22 49-11 15-33 10-51-4l-129-76 25-38z"/>
+    <path fill="#9b6943" d="M553 357c12-17 33-22 49-11l49 33-30 48-54-29c-19-10-25-25-14-41Z"/>
+    <path fill="#e1c28e" d="m626 378 50 31-23 27-48-28z"/>
+  </g>
+
+  <g>
+    <path fill="#442e20" d="M113 527h792v52H113z"/>
+    <path fill="url(#timber)" d="M130 469h755v67H130z"/>
+    <path fill="url(#wood-grain)" d="M130 469h755v67H130z"/>
+    <path fill="#553923" d="M166 578h35v177h-35zm672 0h35v177h-35z"/>
+    <path fill="#754b2f" d="M136 534h748v44H136z"/>
+    <path fill="url(#wood-grain)" d="M136 534h748v44H136z"/>
+    <path fill="#e2bb83" fill-opacity=".72" d="M303 462c-22-25-21-45 3-63-7 25 3 35 27 48-22-3-31 2-30 15Zm72 0c-14-24-9-42 17-53-11 22-4 32 17 45-20-6-30-3-34 8Zm-34-5c-17-20-16-37 6-54-6 22 1 30 21 41-18-3-25 1-27 13Z"/>
+  </g>
+
+  <g>
+    <path fill="#523b28" d="M525 450h174v38H525z"/>
+    <path fill="#6d4a2d" d="M549 421h127v43H549z"/>
+    <path fill="#c29460" d="M566 407c0-21 14-36 35-36s35 15 35 36v20h-70z"/>
+    <path fill="#4a3322" d="M574 401c0-17 11-27 27-27s27 10 27 27v9h-54z"/>
+    <path fill="#d1a069" d="M603 421c10 0 19 8 19 17v12h-38v-12c0-9 9-17 19-17Z"/>
+  </g>
+
+  <path fill="#e6c692" fill-opacity=".13" d="m382 415 85-255 136-2-42 257z"/>
+  <path fill="#f3d9a8" fill-opacity=".1" d="m250 445 120-318 38 5-95 313z"/>
+</svg>

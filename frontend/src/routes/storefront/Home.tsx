@@ -355,11 +355,9 @@ function Story() {
           <figure className="relative">
             <div className="relative">
               <img
-                src="/media/hero/story_1600.webp"
-                srcSet="/media/hero/story_800.webp 800w, /media/hero/story_1600.webp 1600w"
-                sizes="(min-width: 1024px) 55vw, 100vw"
+                src="/workshop-planing.svg"
                 alt="A craftsman planing a solid board in the Woodcroft workshop"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="w-full rounded-sm object-cover shadow-xl"
                 style={{ aspectRatio: '5 / 4' }}
