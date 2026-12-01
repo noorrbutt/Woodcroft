@@ -117,9 +117,7 @@ Leave it unset or empty to hide the buttons.
 - **Security headers,** including the storefront CSP. The API sets its own strict
   CSP on JSON responses; this one covers the HTML shell that runs the bundle.
 
-If you change the inline theme script in `frontend/index.html`, its `sha256-`
-hash in the `script-src` directive must be updated to match, or the script is
-blocked and the page loads with a flash of the wrong theme.
+The theme script is external, no hash needed.
 
 ## 6. Schedule the job queue
 
