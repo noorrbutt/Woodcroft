@@ -1,3 +1,5 @@
+import { useMemo } from 'react'
+
 import { ProductCard } from '@/features/catalog/ProductCard'
 import { SectionHeading } from '@/components/ui'
 import type { ProductCard as Product } from '@/lib/types'
@@ -44,10 +46,13 @@ export const useRecentlyViewedStore = create<RecentlyViewedState>()(
 )
 
 export function RecentlyViewedRow({ excludeId }: { excludeId?: string }) {
-  const products = useRecentlyViewedStore((state) =>
-    excludeId
-      ? state.products.filter((product) => product.id !== excludeId)
-      : state.products,
+  const recentlyViewed = useRecentlyViewedStore((state) => state.products)
+  const products = useMemo(
+    () =>
+      excludeId
+        ? recentlyViewed.filter((product) => product.id !== excludeId)
+        : recentlyViewed,
+    [excludeId, recentlyViewed],
   )
 
   if (products.length < 2) return null
