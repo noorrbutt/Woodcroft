@@ -28,8 +28,10 @@ inclusive and exclusive, and Cash on Delivery is the live payment method.
 **Storefront.** Nested categories, 115 products across 403 variants, faceted
 listing, full-text search with autocomplete and did-you-mean, product detail with
 a variant matrix and live personalisation pricing, cart, Cash on Delivery
-checkout, order tracking, wishlist, compare, reviews, loyalty points, referrals, a
-journal, policy pages, FAQ and contact.
+checkout, order tracking, returns, wishlist, save for later, compare, recently
+viewed, reviews, product questions, gift cards, loyalty points, referrals, email
+verification and password reset, WhatsApp inquiry and share buttons, a newsletter
+signup, a journal, policy pages, FAQ and contact.
 
 **Admin.** A dashboard with a revenue chart and an attention queue, order
 management with status changes, partial shipments, refunds and CSV export, product
@@ -71,8 +73,12 @@ cd Woodcroft
 ```
 
 `bootstrap.ps1` creates the database and role, builds the virtual environment,
-installs dependencies, applies migrations and seeds the store. It is safe to run
-again.
+installs dependencies, applies migrations and seeds the store. It assumes the
+`postgres` superuser password is `postgres`; if yours differs, change the
+`SuperPassword` default in `scripts\db_create.ps1` first.
+
+The seed step **drops and rebuilds the database schema**. It asks you to type the
+database name before doing so, and refuses to run with `APP_ENV=production`.
 
 Seeding generates around 350 product images procedurally, which takes a few
 minutes. While you are iterating on data rather than looking at the storefront,
@@ -108,18 +114,19 @@ Every seeded customer uses `woodcroft-demo`.
 ```
 backend/
   app/
-    api/v1/        routers: auth, catalog, checkout, content, admin
+    api/v1/        routers: auth, catalog, checkout, content, engagement, admin
     core/          config, security, permissions, money, errors, deps
-    models/        SQLAlchemy models, 78 tables across 11 domains
-    services/      pricing, catalog, auth, notifications, media
+    models/        SQLAlchemy models, 78 tables
+    services/      pricing, catalog, auth, order ops, promotions, notifications, media
     seed/          ordered, idempotent seed modules
     workers/       DB-backed job queue and its handlers
+  scripts/         admin creation, photo refresh
   alembic/         migrations
   tests/
 frontend/
   src/
     routes/        storefront pages and the lazy-loaded admin tree
-    features/      cart, auth, catalog
+    features/      cart, auth, catalog, support
     components/    layout and UI primitives
     lib/           API client, formatting, types
     styles/        design tokens and base layer
@@ -181,7 +188,7 @@ the design adapt:
 
 | Concern | Long-running process | Serverless |
 |---|---|---|
-| Background worker | asyncio task polling the job queue | `ENABLE_BACKGROUND_WORKER=false`; a secret-guarded `GET /api/cron/run-jobs` drains the queue on a schedule |
+| Background worker | asyncio task polling the job queue | `ENABLE_BACKGROUND_WORKER=false`; a secret-guarded `GET /api/cron/run-jobs` drains the queue on a schedule (daily in `backend/vercel.json`) |
 | Rate limiting | in-process memory | `RATELIMIT_STORAGE_URI` points at Redis, so limits are shared across instances |
 | Media | local disk under `MEDIA_ROOT` | `MEDIA_URL` points at the CDN; admin uploads push to Cloudinary |
 
@@ -197,7 +204,9 @@ See [`DEPLOY.md`](DEPLOY.md) for the full runbook.
 
 ## Configuration
 
-Everything lives in `backend/.env`, documented in `.env.example`. The settings you
+Backend settings live in `backend/.env`, documented in `.env.example`. The
+frontend's one build-time setting goes in `frontend/.env` or the host's build
+environment. The settings you
 are most likely to touch:
 
 | Variable | Default | Notes |
@@ -209,7 +218,7 @@ are most likely to touch:
 | `RATELIMIT_STORAGE_URI` | empty | Empty is in-memory. Point at Redis on serverless. |
 | `SEED_IMAGE_MODE` | `generated` | `curated` fetches photographs and needs `PEXELS_API_KEY`. |
 | `ENABLE_BACKGROUND_WORKER` | `true` | Off during tests and on serverless. |
-| `VITE_WHATSAPP_NUMBER` | empty | Storefront build-time setting; digits only with country code, no `+`. Empty hides WhatsApp buttons. |
+| `VITE_WHATSAPP_NUMBER` | empty | Storefront build-time setting; digits only with country code, no `+`. Empty hides the product and cart WhatsApp inquiry buttons. The floating support button uses a number set in `SupportWidget.tsx` and always shows. |
 
 ---
 
@@ -217,7 +226,8 @@ are most likely to touch:
 
 ```powershell
 .\scripts\test.ps1                 # run the test suite
-.\scripts\seed.ps1 -NoImages       # reseed quickly
+.\scripts\seed.ps1 -NoImages       # wipe and reseed (asks for confirmation)
+.\scripts\seed.ps1 -Append         # add missing data, keep the rest
 .\scripts\run_backend.ps1          # API only
 .\scripts\run_frontend.ps1         # storefront only
 ```
@@ -241,11 +251,20 @@ cd backend
 
 ## Testing
 
-`scripts\test.ps1` runs the pytest suite, with the pricing engine and stock
-reservation logic covered most heavily since everything downstream depends on
-them. The live deployment was also verified end to end: every endpoint exercised,
-the full Cash on Delivery purchase flow, admin CRUD across every content type,
-coupon and gift-card validation, rate limiting, and the security headers.
+`scripts\test.ps1` runs the pytest suite against the `woodcroft_test` database.
+The pricing engine and checkout are covered most heavily, since everything
+downstream depends on them.
+
+CI runs on pushes and pull requests to the main branch:
+
+- **Backend:** `ruff check`, pytest, and a check that the migrations build a fresh
+  database and match the models.
+- **Frontend:** type-check and production build.
+- **Guard:** no hardcoded local storefront URLs in backend runtime code.
+
+The live deployment was also verified end to end: every endpoint exercised, the
+full Cash on Delivery purchase flow, admin CRUD across every content type, coupon
+and gift-card validation, rate limiting, and the security headers.
 
 ---
 
@@ -277,8 +296,9 @@ that do not exist here.
 
 ## Troubleshooting
 
-**`psql` is not recognised.** The scripts resolve it at
-`C:\Program Files\PostgreSQL\18\bin`. If yours is elsewhere, add it to `PATH`.
+**`psql` is not recognised.** The scripts look in the default PostgreSQL install
+folders under `C:\Program Files\PostgreSQL` and then on `PATH`. If yours is
+elsewhere, add its `bin` folder to `PATH`.
 
 **`must be owner of schema public`.** The app role needs to own the schema so the
 seeder can rebuild it. `scripts\db_create.ps1` does this; re-run it.
